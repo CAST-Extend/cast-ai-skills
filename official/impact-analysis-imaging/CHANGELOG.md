@@ -8,7 +8,6 @@ and this plugin uses [Semantic Versioning](https://semver.org/).
 ### Changed
 
 - Docs: list the server functions the skill needs, explain plugin scope, and add upgrade steps.
-- Skill: use `all_applications` when `applications` is disabled, and `applications_dependencies` when `inter_applications_dependencies` is.
 
 ## [1.0.0] - 2026-12-15
 

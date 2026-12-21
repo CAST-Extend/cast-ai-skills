@@ -8,9 +8,9 @@ Produces a complete, risk-scored blast radius report for any code object in a CA
 
 | Used for | Functions |
 |---|---|
-| Finding the object | `applications` (or `all_applications`), `objects` |
+| Finding the object | `applications`, `objects` |
 | Impact data | `object_details`, `transactions_using_object`, `transaction_details`, `data_graphs_involving_object`, `data_graph_details` |
-| Cross-application impact (optional) | `inter_applications_dependencies` (or `applications_dependencies`) |
+| Cross-application impact (optional) | `inter_applications_dependencies` |
 | Tagging (optional) | `manage_object_tags` |
 
 If a function is disabled, ask your CAST admin to enable it in the MCP server profile.
