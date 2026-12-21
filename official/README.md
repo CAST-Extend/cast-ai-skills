@@ -24,5 +24,3 @@ be configured in your CAST environment** before it will work.
 - [CAST Imaging MCP setup guide](https://doc.castsoftware.com/imaging/mcp-server/)
 - [CAST Imaging Express MCP setup guide](https://doc.castsoftware.com/imagingexpress/mcp-server/getting-started/)
 - CAST GraphRAG setup guide — *coming soon*
-
-Some server profiles disable functions that skills need. Each skill's README lists them.

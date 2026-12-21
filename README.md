@@ -30,7 +30,7 @@ hand.
 
 **Before you start:**
 - Connect the CAST Imaging MCP server to your AI tool. Any server name works. See the [setup guides](official/README.md#setup-guides).
-- Make sure your application has been scanned and your server offers the functions the skill needs (listed in the skill's README).
+- Make sure your application has been scanned.
 - Pick one install route per skill. Don't combine a plugin with a copied folder.
 
 **Install.** Open your project and paste this into your AI tool's agent

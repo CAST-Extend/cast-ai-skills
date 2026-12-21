@@ -4,20 +4,9 @@
 
 Produces a complete, risk-scored blast radius report for any code object in a CAST Imaging application. Developers and architects use it to assess the scope and risk of a change before touching code — answering "What breaks if I change X?" with deterministic data from CAST Imaging rather than guesswork or manual tracing. The report ends with a prioritized test plan, and the impacted objects can optionally be tagged in CAST Imaging.
 
-**You need:** a scanned application, and a CAST Imaging MCP server connected to your AI tool under any name ([setup guides](../README.md#setup-guides)) that offers these functions:
-
-| Used for | Functions |
-|---|---|
-| Finding the object | `applications`, `objects` |
-| Impact data | `object_details`, `transactions_using_object`, `transaction_details`, `data_graphs_involving_object`, `data_graph_details` |
-| Cross-application impact (optional) | `inter_applications_dependencies` |
-| Tagging (optional) | `manage_object_tags` |
-
-If a function is disabled, ask your CAST admin to enable it in the MCP server profile.
+**You need:** a CAST Imaging instance with the MCP server enabled, added to your AI tool under any name ([setup guide](https://doc.castsoftware.com/mcp-server/windows/)), and a completed scan of the application.
 
 ## Install
-
-Use one route only: the plugin **or** a copied `impact-analysis` folder. Using both loads the skill twice.
 
 ### Claude Code
 
@@ -41,8 +30,6 @@ Or install from a terminal in one step (Claude Code 2.1.292+):
 claude plugin install impact-analysis-imaging --marketplace https://raw.githubusercontent.com/CAST-Extend/cast-ai-skills/main/official/impact-analysis-imaging/.claude-plugin/marketplace.json
 ```
 
-From a terminal, plugins install for all your projects by default. For one project only, add `--scope project` to `claude plugin marketplace add` and to `claude plugin install impact-analysis-imaging@impact-analysis-imaging`. The one-step form above always adds the marketplace to your user settings.
-
 ### Antigravity
 
 ```bash
@@ -52,10 +39,6 @@ agy plugin install https://github.com/CAST-Extend/cast-ai-skills/tree/main/offic
 ### Other AI tools
 
 Copy `skills/impact-analysis/` into your tool's skills folder, for example `.claude/skills/` in your project. See [Manually wire it into your project](../../README.md#option-2-manually-wire-it-into-your-project).
-
-## Check your setup
-
-Ask your AI tool: *"List my CAST Imaging applications."* You should get a list. If you don't, see Troubleshooting.
 
 ## Use
 
@@ -74,12 +57,8 @@ Or run the skill directly: `/impact-analysis MyApp OrderService` (as a Claude Co
 | Update | `/plugin marketplace update impact-analysis-imaging` | Run the install command again |
 | Uninstall | `/plugin uninstall impact-analysis-imaging`, then `/plugin marketplace remove impact-analysis-imaging` | `agy plugin uninstall impact-analysis-imaging` |
 
-## Upgrading from an earlier version
-
-You have an earlier version if you find `.claude/commands/impact-analysis.md`, or an `impact-analysis` skill folder with more than `SKILL.md`, in your project or in `~/.claude/`. Delete them, install one route above, restart your AI tool, then run the check above.
-
 ## Troubleshooting
 
 - *"No CAST Imaging MCP server is available"* — no connected MCP server offers the CAST Imaging tools. Add the server (any name works) and restart your AI tool.
 - Still on an old version after an update — restart your AI tool.
-- *"Function 'applications' is not enabled"* — your server profile disables a function the skill needs. Ask your CAST admin to enable the functions listed under **You need**.
+- Use either the plugin or a copied `impact-analysis` folder, not both — otherwise the skill loads twice.
