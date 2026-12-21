@@ -21,7 +21,7 @@ The arguments are the same either way. This skill uses only these structural fun
 
 **Responses.** Results are in `content`. Paging information is in `metadata`: `total_items`, `has_next`, and `current_page`.
 
-**When a call is refused.** If a call returns an error saying its arguments are invalid or the function is not found, read that function's current syntax once, fix the arguments, and retry once. With meta-tools, get the syntax by calling `get_structural_search_function_syntax` with `function_names=["<function name>"]`. With direct tools, read the tool's own parameter schema. If the retry also fails, apply the step's failure rule. Do this at most once per function in an analysis.
+**When a call is refused.** If a call returns an error saying its arguments are invalid or the function is not found, read that function's current syntax once, fix the arguments, and retry once. With meta-tools, get the syntax by calling `get_structural_search_function_syntax` with `function_names=["<function name>"]`. With direct tools, read the tool's own parameter schema. If the retry also fails, apply the step's failure rule. Do this at most once per function in an analysis. If the server says a function is 'not enabled', don't retry. Use the fallback this skill names; if none, apply the step's failure rule.
 
 ## Workflow
 
@@ -34,7 +34,7 @@ Before any analysis, confirm a CAST Imaging MCP server is available. The server 
 1. If a server offers `get_structural_search_function_syntax` and `run_structural_search_function`, use it with meta-tools, even if it also offers direct tools.
 2. Otherwise, if a server offers the direct tools `applications`, `objects` and `object_details`, use it with direct tools.
 
-Run `applications` on that server. Use that server, called the same way, for every later step.
+Run `applications` on that server. If it is not enabled, run `all_applications` instead and use it wherever this skill says `applications`. Use that server, called the same way, for every later step.
 
 **Success (returns application list):** The MCP server is connected. Proceed to Step 1.
 
@@ -45,6 +45,7 @@ No CAST Imaging MCP server is available. To use impact analysis:
 1. Add the CAST Imaging MCP server to your AI IDE settings (any server name works)
 2. Ensure you have valid credentials and the server URL is correct
 3. Restart your IDE and try again
+4. If the server says a function is not enabled, ask your CAST admin to enable it
 
 See https://doc.castsoftware.com for setup instructions.
 ```
@@ -55,7 +56,7 @@ See https://doc.castsoftware.com for setup instructions.
 Parse the user's message to extract `object_name`, `object_type`, and `application`.
 
 **If `application` is missing:**
-1. Run `applications` to list available applications. While `metadata.has_next` is true, run it again with the next `page`.
+1. Run `applications` (or `all_applications`, per Step 0) to list available applications. While `metadata.has_next` is true, run it again with the next `page`.
 2. Present the list by each application's `displayName` and ask the user to pick one. Never guess. Either the `displayName` or the internal `name` works as the `application` argument.
 
 **If `object_name` is missing:**
@@ -163,7 +164,7 @@ For critical data graphs (top 3), run `data_graph_details` with `application`, `
 
 ### Step 8: Cross-Application Impact
 
-Run `inter_applications_dependencies` with `application`.
+Run `inter_applications_dependencies` with `application`. If it is not enabled, run `applications_dependencies` (argument `page` only; paged). Find the row whose `name` is this application. Use `nb_incoming_dependencies` as `cross_app_inward_count` and `nb_outgoing_dependencies` as `cross_app_outward_count`. No row means 0 for both.
 Each row in `content` is one dependency with `from`, `to` and `nb_calls`, using the applications' internal names.
 
 This function reports which external applications depend on (or are depended upon by) this application at the **application level** — it does not resolve to individual objects. Record:
