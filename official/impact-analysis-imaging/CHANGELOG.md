@@ -3,6 +3,13 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this plugin uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- Docs: list the server functions the skill needs, explain plugin scope, and add upgrade steps.
+- Skill: use `all_applications` when `applications` is disabled, and `applications_dependencies` when `inter_applications_dependencies` is.
+
 ## [1.0.0] - 2026-12-15
 
 ### Added

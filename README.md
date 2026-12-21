@@ -28,17 +28,19 @@ share? [Contribute it](.github/CONTRIBUTING.md).
 The fastest way to get a skill working — no cloning, no copying folders by
 hand.
 
-**Before you start:** connect the CAST Imaging MCP server to your AI tool
-under the name `imaging` (official skills accept any name;
-[setup guide](https://doc.castsoftware.com/mcp-server/windows/)),
-and make sure your application has been scanned.
+**Before you start:**
+- Connect the CAST Imaging MCP server to your AI tool. Any server name works. See the [setup guides](official/README.md#setup-guides).
+- Make sure your application has been scanned and your server offers the functions the skill needs (listed in the skill's README).
+- Pick one install route per skill. Don't combine a plugin with a copied folder.
 
 **Install.** Open your project and paste this into your AI tool's agent
 chat:
 
 ```
-Install the CAST impact-analysis skill for this tool from https://github.com/CAST-Extend/cast-ai-skills (folder official/impact-analysis-imaging). Don't overwrite existing files or settings without asking.
+Install the CAST impact-analysis skill for this tool from https://github.com/CAST-Extend/cast-ai-skills (folder official/impact-analysis-imaging). Put it in a folder named impact-analysis inside this project's skills folder for this tool. First check for an earlier install: an older impact-analysis skill folder that contains more than SKILL.md, or an impact-analysis command file. If you find any, list them and ask me before removing or replacing anything. Don't overwrite existing files or settings without asking.
 ```
+
+Expect approval prompts: your tool needs permission to download from GitHub and to write into its skills folder (`.claude/` for Claude Code).
 
 **Use.** Start a new chat and ask:
 
