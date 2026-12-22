@@ -4,7 +4,10 @@
 
 Produces a complete, risk-scored blast radius report for any code object in a CAST Imaging application. Developers and architects use it to assess the scope and risk of a change before touching code — answering "What breaks if I change X?" with deterministic data from CAST Imaging rather than guesswork or manual tracing. The report ends with a prioritized test plan, and the impacted objects can optionally be tagged in CAST Imaging.
 
-**You need:** a CAST Imaging instance with the MCP server enabled, added to your AI tool under any name ([setup guide](https://doc.castsoftware.com/mcp-server/windows/)), and a completed scan of the application.
+**You need:**
+- The on-premises CAST Imaging MCP Server ([installation guide](https://doc.castsoftware.com/imaging/mcp-server/admin/install-imaging/)).
+- The server connected to your AI tool under any name ([connect guide](https://doc.castsoftware.com/imaging/mcp-server/connect/)).
+- A completed scan of the application.
 
 ## Install
 
