@@ -21,6 +21,9 @@ be configured in your CAST environment** before it will work.
 
 ## Setup guides
 
-- [CAST Imaging MCP setup guide](https://doc.castsoftware.com/imaging/mcp-server/)
-- [CAST Imaging Express MCP setup guide](https://doc.castsoftware.com/imagingexpress/mcp-server/getting-started/)
+For Impact Analysis, we recommend the on-premises CAST Imaging MCP Server.
+
+- [CAST Imaging MCP Server overview](https://doc.castsoftware.com/imaging/mcp-server/)
+  - Administrators: [install the server](https://doc.castsoftware.com/imaging/mcp-server/admin/install-imaging/)
+  - Developers: [connect your AI tool](https://doc.castsoftware.com/imaging/mcp-server/connect/)
 - CAST GraphRAG setup guide — *coming soon*
