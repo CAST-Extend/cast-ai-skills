@@ -23,15 +23,39 @@ share? [Contribute it](.github/CONTRIBUTING.md).
 
 ## Using a skill
 
-### Option 1: Using an AI prompt to install (recommended)
-
-The fastest way to get a skill working — no cloning, no copying folders by
-hand.
-
 **Before you start:**
 - Connect the CAST Imaging MCP server to your AI tool. Any server name works. See the [setup guides](official/README.md#setup-guides).
 - Make sure your application has been scanned.
-- Pick one install route per skill. Don't combine a plugin with a copied folder.
+
+### Option 1: Install as a plugin (recommended)
+
+Official skills install as plugins on supported platforms. Claude Code is shown
+below as an example.
+
+**Other platforms:** each skill's folder under [`official/`](official/) has a
+README with the command for each supported platform, for example
+[Impact Analysis](official/impact-analysis-imaging/README.md#install).
+
+**Install.** Run each command separately inside Claude Code:
+
+```
+/plugin marketplace add https://raw.githubusercontent.com/CAST-Extend/cast-ai-skills/main/official/impact-analysis-imaging/.claude-plugin/marketplace.json
+```
+
+```
+/plugin install impact-analysis-imaging
+```
+
+**Use.** Start a new chat and ask:
+
+```
+What breaks if I change <object name> in <application name>?
+```
+
+### Option 2: Using an AI prompt to install
+
+The fastest way to get a skill working — no cloning, no copying folders by
+hand.
 
 **Install.** Open your project and paste this into your AI tool's agent
 chat:
@@ -54,11 +78,7 @@ your project" below instead. Each official skill is a single
 `skills/<skill-name>/` folder, so there's nothing else for the assistant to
 fetch.
 
-**Using Claude Code or Antigravity?** Official skills also install as
-plugins — see the skill's README, for example
-[Impact Analysis](official/impact-analysis-imaging/README.md).
-
-### Option 2: Manually wire it into your project
+### Option 3: Manually wire it into your project
 
 1. Clone this repo (or download it as a ZIP) — anywhere on your machine, it
    doesn't need to sit near your own project.
@@ -101,7 +121,7 @@ plugins — see the skill's README, for example
 4. Use it in your tool as you normally would — check the skill's own README
    if it needs a specific trigger phrase or command.
 
-### Option 3: No IDE handy? Copy and paste directly
+### Option 4: No IDE handy? Copy and paste directly
 
 Open a skill's workflow file — `skills/<name>/SKILL.md` for official skills,
 `skills/<name>.md` for community skills — and paste it directly into any
