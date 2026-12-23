@@ -41,7 +41,7 @@ agy plugin install https://github.com/CAST-Extend/cast-ai-skills/tree/main/offic
 
 ### Other AI tools
 
-Copy `skills/impact-analysis/` into your tool's skills folder, for example `.claude/skills/` in your project. See [Manually wire it into your project](../../README.md#option-2-manually-wire-it-into-your-project).
+Copy `skills/impact-analysis/` into your tool's skills folder, for example `.claude/skills/` in your project. See [Manually wire it into your project](../../README.md#option-3-manually-wire-it-into-your-project).
 
 ## Use
 
