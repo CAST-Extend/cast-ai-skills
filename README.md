@@ -61,7 +61,7 @@ cloning, no copying folders by hand.
 chat:
 
 ```
-Install the CAST impact-analysis skill for this tool from https://github.com/CAST-Extend/cast-ai-skills. Copy only the folder official/impact-analysis-imaging/skills/impact-analysis into this project's skills folder for this tool, so the result is <skills folder>/impact-analysis/SKILL.md. First check for an earlier install: any other impact-analysis skill, command, prompt, rule or steering file. If you find any, list them and ask me before removing or replacing anything. Don't overwrite existing files or settings without asking.
+Install the CAST impact-analysis skill for this tool from https://github.com/CAST-Extend/cast-ai-skills. Copy only the folder official/impact-analysis-imaging/skills/impact-analysis into this project's skills folder for this tool (for example .claude/skills, .gemini/skills, or .agents/skills for Codex), so the result is <skills folder>/impact-analysis/SKILL.md. First check for an earlier install: any other impact-analysis skill, command, prompt, rule or steering file. If you find any, list them and ask me before removing or replacing anything. Don't overwrite existing files or settings without asking.
 ```
 
 Expect approval prompts: your tool needs permission to download from GitHub and to write into its skills folder (`.claude/` for Claude Code).
