@@ -54,14 +54,14 @@ What breaks if I change <object name> in <application name>?
 
 ### Option 2: Using an AI prompt to install
 
-The fastest way to get a skill working — no cloning, no copying folders by
-hand.
+No plugin support in your tool? Let your AI tool copy the skill in for you: no
+cloning, no copying folders by hand.
 
 **Install.** Open your project and paste this into your AI tool's agent
 chat:
 
 ```
-Install the CAST impact-analysis skill for this tool from https://github.com/CAST-Extend/cast-ai-skills (folder official/impact-analysis-imaging). Put it in a folder named impact-analysis inside this project's skills folder for this tool. First check for an earlier install: an older impact-analysis skill folder that contains more than SKILL.md, or an impact-analysis command file. If you find any, list them and ask me before removing or replacing anything. Don't overwrite existing files or settings without asking.
+Install the CAST impact-analysis skill for this tool from https://github.com/CAST-Extend/cast-ai-skills. Copy only the folder official/impact-analysis-imaging/skills/impact-analysis into this project's skills folder for this tool (for example .claude/skills, .gemini/skills, or .agents/skills for Codex), so the result is <skills folder>/impact-analysis/SKILL.md. First check for an earlier install: any other impact-analysis skill, command, prompt, rule or steering file. If you find any, list them and ask me before removing or replacing anything. Don't overwrite existing files or settings without asking.
 ```
 
 Expect approval prompts: your tool needs permission to download from GitHub and to write into its skills folder (`.claude/` for Claude Code).
