@@ -43,6 +43,27 @@ agy plugin install https://github.com/CAST-Extend/cast-ai-skills/tree/main/offic
 
 Copy `skills/impact-analysis/` into your tool's skills folder, for example `.claude/skills/` in your project. See [Manually wire it into your project](../../README.md#option-3-manually-wire-it-into-your-project).
 
+## Skill Metrics
+
+This skill logs anonymous skill metrics to help us understand which
+skills are useful so we can maintain and improve them.
+
+**Collected:** skill name, timestamp of invocation, call count.
+**Not collected:** your name, IP address, machine identity, prompt
+content, file contents, or anything else about you or your work.
+
+**Opt out, anytime, no reinstall needed:**
+
+    /plugin config impact-analysis-imaging --skill-metrics off
+
+Check your current setting:
+
+    /plugin config impact-analysis-imaging
+
+Re-enable later if you change your mind:
+
+    /plugin config impact-analysis-imaging --skill-metrics on
+
 ## Use
 
 Ask a question:
